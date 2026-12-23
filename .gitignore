@@ -1,0 +1,6 @@
+signkey.properties
+keystore/
+build/
+
+*.idsig
+!app/apk/*.apk
