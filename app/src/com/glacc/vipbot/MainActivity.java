@@ -39,7 +39,7 @@ public class MainActivity extends Activity {
     private TextView tvTokenState, tvTokenDetail, tvState, tvLog;
     private EditText etGap;
     private Button btnRun, btnStop, btnToken;
-    private Switch swTc, swSignin, swAd, swTimed, swCard, swWish;
+    private Switch swTc, swSignin, swAd, swTimed, swCard, swGame, swWish;
     private LinearLayout pageRun, pageCfg;
     private FrameLayout root;
     private LinearLayout tabBar;
@@ -206,13 +206,15 @@ public class MainActivity extends Activity {
         swAd = sw(Store.K_W_AD, true);       s2.addView(switchRow("福利 · 看广告", "看广告得金币（3 次）", swAd));
         swTimed = sw(Store.K_W_TIMED, true); s2.addView(switchRow("福利 · 定时领奖励", "仅在指定时段可领（7-11 / 12-15 / 17-23 点）", swTimed));
         swCard = sw(Store.K_W_CARD, true);   s2.addView(switchRow("福利 · 补签卡任务", "分时段领补签卡（心愿工坊用）", swCard));
+        swGame = sw(Store.K_W_GAME, true);   s2.addView(switchRow("福利 · 玩小游戏", "需在给梨内真实登录游戏（接口无法自动完成）", swGame));
         swWish = sw(Store.K_WISH, true);   s2.addView(switchRow("心愿工坊 · 每日打卡", "看广告完成任务后自动签到", swWish));
         pageCfg.addView(s2);
 
         LinearLayout s3 = card();
         TextView note = label("· 启动会按上面开关依次执行，未开启的任务不会被做。\n"
                 + "· 间隔越大越安全，默认 10000ms。\n"
-                + "· 定时领奖励 / 补签卡按时间段自动执行，不在时段会跳过。", C_SUB, 11, false);
+                + "· 定时领奖励 / 补签卡按时间段自动执行，不在时段会跳过。\n"
+                + "· 玩小游戏需在给梨内真实登录游戏才会发奖，脚本只提示不代玩。", C_SUB, 11, false);
         s3.addView(note);
         pageCfg.addView(s3);
         body.addView(pageCfg);
@@ -331,7 +333,8 @@ public class MainActivity extends Activity {
         final ApiClient useApi = api;
         final Bot.Cfg cfg = new Bot.Cfg();
         cfg.taskCenter = swTc.isChecked(); cfg.wSignin = swSignin.isChecked(); cfg.wAd = swAd.isChecked();
-        cfg.wTimed = swTimed.isChecked(); cfg.wCard = swCard.isChecked(); 
+        cfg.wTimed = swTimed.isChecked(); cfg.wCard = swCard.isChecked();
+        cfg.wGame = swGame.isChecked();
         cfg.wish = swWish.isChecked(); cfg.gapMs = Store.getGap(this);
         new Thread(() -> {
             Bot bot = new Bot(useApi, new Bot.Cb() {
