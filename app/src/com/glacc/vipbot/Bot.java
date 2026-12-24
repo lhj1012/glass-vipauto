@@ -169,7 +169,7 @@ public class Bot {
                     }
                     case "mini_game":
                         if (!cfg.wGame) continue;
-                        cb.log("福利: " + name + "（小游戏需游戏内完成，跳过）");
+                        cb.log("福利: " + name + " (" + progress + "/" + target + ") — 需在给梨内真实登录游戏，接口无法完成，跳过");
                         continue;
                     default:
                         continue;
